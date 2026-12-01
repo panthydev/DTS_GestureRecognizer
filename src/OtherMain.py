@@ -95,9 +95,19 @@ def RunImageEvaluation(path: str):
             
             closestMatch = GestureCom.CompareHandToAllGestures(handsData, AllhandsData)
 
-            ListOfConfidencesSubDir.append(closestMatch[0])
+            finalScoreDict = closestMatch[2]
 
             string = closestMatch[1].name.replace("!", "")
+
+            for score in finalScoreDict:
+                name = finalScoreDict[score].name.replace("!", "")
+                #print(name)
+                if(name == "Æ"):
+                    name = "AE"
+                if(name == subDir.name):
+                    #print("Hello")
+                    ListOfConfidencesSubDir.append(score)
+                    #print("Lenght of list" + str(len(ListOfConfidencesSubDir)))
 
             if(string == "Æ"):
                 string = "AE"
@@ -107,9 +117,11 @@ def RunImageEvaluation(path: str):
             ConfusionMatrix[index][subDir.name][string] += 1
             ShowEvalComparison(subDir.name, string)
             
-
+        print("Lenght of list" + str(len(ListOfConfidencesSubDir)))
         for confidence in ListOfConfidencesSubDir:
             confidenceForSubDir += confidence
+
+        print("Lenght of list" + str(len(ListOfConfidencesSubDir)))
 
         confidenceForSubDir = confidenceForSubDir / len(ListOfConfidencesSubDir)
 

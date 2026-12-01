@@ -28,7 +28,7 @@ def CompareHandToAllGestures(CurrentHand : HandsData, AllHands : List[HandsData]
         Score =  CompareGestureToDBGesture(CurrentHand, HandsDataObj)
         FinalScoresDict[Score] = HandsDataObj
 
-    closestMatch = (max(FinalScoresDict), FinalScoresDict[max(FinalScoresDict)])
+    closestMatch = (max(FinalScoresDict), FinalScoresDict[max(FinalScoresDict)], FinalScoresDict)
     return closestMatch
 
 def KeySafetyCheck(CurrentKey : tuple[int, int],  DBHand : HandsData) -> bool:
