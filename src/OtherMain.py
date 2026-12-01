@@ -105,9 +105,7 @@ def RunImageEvaluation(path: str):
                 if(name == "Æ"):
                     name = "AE"
                 if(name == subDir.name):
-                    #print("Hello")
                     ListOfConfidencesSubDir.append(score)
-                    #print("Lenght of list" + str(len(ListOfConfidencesSubDir)))
 
             if(string == "Æ"):
                 string = "AE"
@@ -117,11 +115,8 @@ def RunImageEvaluation(path: str):
             ConfusionMatrix[index][subDir.name][string] += 1
             ShowEvalComparison(subDir.name, string)
             
-        print("Lenght of list" + str(len(ListOfConfidencesSubDir)))
         for confidence in ListOfConfidencesSubDir:
             confidenceForSubDir += confidence
-
-        print("Lenght of list" + str(len(ListOfConfidencesSubDir)))
 
         confidenceForSubDir = confidenceForSubDir / len(ListOfConfidencesSubDir)
 
