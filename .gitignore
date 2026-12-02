@@ -218,3 +218,6 @@ __marimo__/
 .streamlit/secrets.toml
 src/ML/Entire_Trainingset.csv
 src/ML/EqualTestSet csv/TestSet.csv
+best_params.csv
+*.pkl
+*.csv
