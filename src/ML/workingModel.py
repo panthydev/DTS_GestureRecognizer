@@ -17,7 +17,7 @@ from testData import load_csv_data
 
 TRAIN_CSV = "src\\ML\\Entire_Trainingset.csv"
 TEST_CSV = "src\\ML\\ShuffledTestSet.csv"
-RUN_FINAL_TEST = True #Set to true ONCE after the choosing the model
+RUN_FINAL_TEST = True #Set to true ONCE after choosing the model
 SEED = 42
 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
