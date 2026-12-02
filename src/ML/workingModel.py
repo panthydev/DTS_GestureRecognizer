@@ -28,13 +28,13 @@ print("missing values:", np.isnan(X_train).sum().sum())
 print(pd.Series(le.inverse_transform(y_train)).value_counts().sort_index())
 
 #As documentation for why we went with SVC
-candidates = {
-    "SGD (scaled)": make_pipeline(StandardScaler(),
-    SGDClassifier(random_state=SEED)),
-    "SVC (scaled)" : make_pipeline(StandardScaler(), SVC()),
-    "RandomForest" : RandomForestClassifier(random_state=SEED, n_jobs=-1),
-    }
-rows = []
+#candidates = {
+#    "SGD (scaled)": make_pipeline(StandardScaler(),
+#    SGDClassifier(random_state=SEED)),
+#    "SVC (scaled)" : make_pipeline(StandardScaler(), SVC()),
+#    "RandomForest" : RandomForestClassifier(random_state=SEED, n_jobs=-1),
+#    }
+#rows = []
 #for name, model in candidates.items():
 #    scores = cross_val_score(model, X_train, y_train, cv=cv, scoring="accuracy")
 #    print(f"{name}: accuracy {scores.mean():.3f} +- {scores.std():.3f}")
