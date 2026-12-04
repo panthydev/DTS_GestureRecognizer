@@ -1,8 +1,8 @@
 ﻿from typing import List
-import Hands_Data
+import Gesture
 import hand
 from hand import Hand
-from Hands_Data import Gesture
+from Gesture import Gesture
 import NewMath
 
 DistanceTolerance = 0.1

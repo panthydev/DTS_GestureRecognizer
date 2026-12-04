@@ -1,6 +1,6 @@
 ﻿from DB.DataBase import db
 from DB.HandModel import HandModel
-from Hands_Data import Gesture
+from Gesture import Gesture
 from Util import dict_to_json, json_to_dict
 
 class DBHandler:
