@@ -2,7 +2,7 @@
 import Hands_Data
 import hand
 from hand import Hand
-from Hands_Data import HandsData
+from Hands_Data import Gesture
 import NewMath
 
 DistanceTolerance = 0.1
@@ -19,7 +19,7 @@ AngleTolerance = 1
 
 # maybe this function should return the key to the matching gesture in the DB but thats for later
 # returns a tuple that has the gesture that "won" and its score
-def CompareHandToAllGestures(CurrentHand : HandsData, AllHands : List[HandsData]) -> tuple[float, HandsData] :
+def CompareHandToAllGestures(CurrentHand : Gesture, AllHands : List[Gesture]) -> tuple[float, Gesture] :
 
     FinalScoresDict = {} # idk type hints arent working, its a [float, Hands_Data] dictionary
 
@@ -31,14 +31,14 @@ def CompareHandToAllGestures(CurrentHand : HandsData, AllHands : List[HandsData]
     closestMatch = (max(FinalScoresDict), FinalScoresDict[max(FinalScoresDict)], FinalScoresDict)
     return closestMatch
 
-def KeySafetyCheck(CurrentKey : tuple[int, int],  DBHand : HandsData) -> bool:
+def KeySafetyCheck(CurrentKey : tuple[int, int], DBHand : Gesture) -> bool:
 
     if CurrentKey in DBHand.pairWiseDistances:
         return True
     else :
         return False
 
-def CalculateDistanceScore(CurrentHand : HandsData, DBHand : HandsData):
+def CalculateDistanceScore(CurrentHand : Gesture, DBHand : Gesture):
     SumOfDistanceWeightedSimilarties = 0
     SumOfDistanceWeights = 0
 
@@ -68,7 +68,7 @@ def CalculateDistanceScore(CurrentHand : HandsData, DBHand : HandsData):
 
     return finalDistanceScore
 
-def CalculateAngleScore(CurrentHand : HandsData, DBHand : HandsData):
+def CalculateAngleScore(CurrentHand : Gesture, DBHand : Gesture):
     SumOfAngleWeightedSimilarties = 0
     SumOfAngleWeights = 0
 
@@ -94,7 +94,7 @@ def CalculateAngleScore(CurrentHand : HandsData, DBHand : HandsData):
     return finalAngleScore
 
 
-def CalculateOrientationScore(CurrentHand : HandsData, DBHand : HandsData):
+def CalculateOrientationScore(CurrentHand : Gesture, DBHand : Gesture):
     DBOrientationList = [DBHand.handOrientation1, DBHand.handOrientation2]
     currentHandOrientationList = []
         
@@ -119,7 +119,7 @@ def CalculateOrientationScore(CurrentHand : HandsData, DBHand : HandsData):
 
 
 # returns the "score" IE how well a gesture matches the DB gesture
-def CompareGestureToDBGesture(CurrentHand : HandsData, DBHand : HandsData) -> float:
+def CompareGestureToDBGesture(CurrentHand : Gesture, DBHand : Gesture) -> float:
 
     finalDistanceScore = CalculateDistanceScore(CurrentHand, DBHand)
     finalAngleScore = CalculateAngleScore(CurrentHand, DBHand)  

@@ -3,7 +3,7 @@ import cv2
 import DetectHands
 from CalculateHands import Calculate_Hands as CalHands
 from DetectHands import DetectHands
-from Hands_Data import HandsData
+from Hands_Data import Gesture
 import GestureComparitor as GestureCom
 import Util
 from DB.DBHandler import DBHandler as DBH
@@ -12,12 +12,12 @@ from WriteCSV import WriteConfidenceMatrix
 from WriteCSV import WriteConfusionMatrix
 
 
-def RunDataCreation(imageList: list[np.ndarray]) -> list[HandsData]:
+def RunDataCreation(imageList: list[np.ndarray]) -> list[Gesture]:
     CalHands.CreateKeys(CalHands, 42)
     handsDataList = []
 
     for image in imageList:
-        handsData = HandsData()
+        handsData = Gesture()
         detectionResults = DetectHands.DetectHandsImage(DetectHands, image)
 
         handsData.UpdateHandObjects(detectionResults)
@@ -84,7 +84,7 @@ def RunImageEvaluation(path: str):
                 imageList.append(cvImage)
 
         for image in imageList:
-            handsData = HandsData()
+            handsData = Gesture()
             detectionResults = DetectHands.DetectHandsImage(DetectHands, image)
 
             handsData.UpdateHandObjects(detectionResults)

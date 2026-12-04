@@ -2,7 +2,7 @@ import cv2
 import DetectHands
 from CalculateHands import Calculate_Hands as CalHands
 from DetectHands import DetectHands
-from Hands_Data import HandsData
+from Hands_Data import Gesture
 import GestureComparitor as GestureCom
 import Util
 from DB import DBHandler as DBH
@@ -28,7 +28,7 @@ def RunLiveComparison():
     while cap.isOpened():
         ret, imageCaptured = cap.read()
         if ret:
-            handsData = HandsData()
+            handsData = Gesture()
             detectionResults = DetectHands.DetectHandsImage(DetectHands, imageCaptured)
 
             if len(detectionResults.hand_landmarks) == 0:
