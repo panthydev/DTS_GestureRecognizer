@@ -122,7 +122,7 @@ def CalculateOrientationScore(CurrentHand : HandsData, DBHand : HandsData):
 def CompareGestureToDBGesture(CurrentHand : HandsData, DBHand : HandsData) -> float:
 
     finalDistanceScore = CalculateDistanceScore(CurrentHand, DBHand)
-    finalAngleScore = CalculateAngleScore(CurrentHand, DBHand)
+    finalAngleScore = CalculateAngleScore(CurrentHand, DBHand)  
     finalCosineSimilarityScore = CalculateOrientationScore(CurrentHand, DBHand)
 
     DistanceWeight = 40
