@@ -1,6 +1,6 @@
 ﻿from DB.DataBase import db
 from DB.HandModel import HandModel
-from Hands_Data import HandsData
+from Gesture import Gesture
 from Util import dict_to_json, json_to_dict
 
 class DBHandler:
@@ -11,7 +11,7 @@ class DBHandler:
     def CursedSaveImage(self, handsData):
         pass
 
-    def SaveHand(self, handsData : HandsData):
+    def SaveHand(self, handsData : Gesture):
         savedHand = HandModel.create(
             pairWiseDistances=dict_to_json(handsData.pairWiseDistances),
             pairWiseAngles=dict_to_json(handsData.pairWiseAngles),
@@ -26,7 +26,7 @@ class DBHandler:
     def GetHandById(self,id):
         stored = HandModel.get_by_id(id)
 
-        handData = HandsData()
+        handData = Gesture()
 
         handData.name = stored.name
         handData.handOrientation1 = tuple(stored.handOrientation1)
@@ -38,7 +38,7 @@ class DBHandler:
 
         return handData
 
-    def GetAllHands(self) -> list[HandsData]:
+    def GetAllHands(self) -> list[Gesture]:
         DBHands = []
         HasToLoop = True
         index = 1
