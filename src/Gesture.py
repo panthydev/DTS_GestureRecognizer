@@ -2,7 +2,7 @@
 from CalculateHands import Calculate_Hands as CalHands
 import NewMath
 
-class HandsData:
+class Gesture:
     def __init__(self):
         self.name = ""
         self.image = None #supposed to be the image with landmarks
