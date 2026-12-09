@@ -10,8 +10,6 @@ class Hand:
     def __init__(self):
         j = 0
         self.rawPositions : list[NormalizedLandmark] = {}
-        self.pairWiseDistances : dict[tuple[int, int], float] = {}
-        self.pairWiseAngles : dict[tuple[int, int], float] = {}
         self.handDirection : str # "Left" "Right"
         self.handFactor : float # left or right handedness probablity, from 0 -> 1
         self.handThreshold : float

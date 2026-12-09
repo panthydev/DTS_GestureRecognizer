@@ -59,12 +59,8 @@ class Gesture:
         self.pairWiseAngles = CalHands.CalulateAngle(CalHands, self.rawPositions)
 
         for hand in self.HandsDictionary:
-            self.HandsDictionary[hand].pairWiseDistances = CalHands.CalulateDistance(CalHands, self.HandsDictionary[hand].rawPositions)
-
             self.CalculateHandOrientation(hand)
-
-            self.HandsDictionary[hand].pairWiseAngles = CalHands.CalulateAngle(CalHands, self.HandsDictionary[hand].rawPositions)
-        
+            
         self.pairWiseDistanceWeights = CalHands.AssignWeightAngles(CalHands, 42)
         self.pairWiseAngleWeights = CalHands.AssignWeightDistance(CalHands, 42)
 
