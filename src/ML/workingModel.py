@@ -104,6 +104,7 @@ if RUN_FINAL_TEST:
         print(f"Test sample {i + 1} (true {le.classes_[y_test[i]]}):{top3_text}")
 
     print("=== SVC on the locked test set (same session check) ===")
+    print(classification_report(y_test, y_test_pred, target_names=le.classes_, digits=3))
     report_test = classification_report(y_test, y_test_pred, target_names=le.classes_, digits=3, output_dict=True)
     pd.DataFrame(report_test).T.to_csv("report_test.csv", sep=";", decimal=",")
     fig, ax = plt.subplots(figsize=(14, 14))
