@@ -15,9 +15,9 @@ def CleanAndShuffledData(dataset = "DATAAAAA.csv", newDatasetName = "Cleaned_Shu
     res = df.dropna().sample(frac=1).reset_index(drop=True) #Remove from .sample if you want to non-randomised
     res.to_csv(newDatasetName, index=False)
 
-CleanAndShuffledData("src\\ML\\EqualTestSet csv\\TestSet.csv", "ShuffledTestSet.csv")
+CleanAndShuffledData("src\\ML\\overfitTest.csv", "overfitTestShuffled.csv")
 
-dataset = pd.read_csv("src\\ML\\EqualTestSet csv\\TestSet.csv") #Change string to use other datasets
+dataset = pd.read_csv("src\\ML\\overfitTest.csv") #Change string to use other datasets
 
 
 label = dataset["Label"].values

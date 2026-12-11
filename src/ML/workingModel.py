@@ -16,7 +16,7 @@ from sklearn.svm import SVC
 from testData import load_csv_data
 
 TRAIN_CSV = "src\\ML\\Entire_Trainingset.csv"
-TEST_CSV = "src\\ML\\ShuffledTestSet.csv"
+TEST_CSV = "src\\ML\\overfitTestShuffled.csv"
 RUN_FINAL_TEST = True #Set to true ONCE after choosing the model
 SEED = 42
 
@@ -28,18 +28,18 @@ print("missing values:", np.isnan(X_train).sum().sum())
 print(pd.Series(le.inverse_transform(y_train)).value_counts().sort_index())
 
 #As documentation for why we went with SVC
-candidates = {
-    "SGD (scaled)": make_pipeline(StandardScaler(),
-    SGDClassifier(random_state=SEED)),
-    "SVC (scaled)" : make_pipeline(StandardScaler(), SVC()),
-    "RandomForest" : RandomForestClassifier(random_state=SEED, n_jobs=-1),
-    }
-rows = []
-for name, model in candidates.items():
-    scores = cross_val_score(model, X_train, y_train, cv=cv, scoring="accuracy")
-    print(f"{name}: accuracy {scores.mean():.3f} +- {scores.std():.3f}")
-    rows.append({"model" : name, "mean_accuracy": scores.mean(), "std": scores.std()})
-pd.DataFrame(rows).to_csv("model_comparison.csv", sep=";", decimal=",", index=False)
+#candidates = {
+#    "SGD (scaled)": make_pipeline(StandardScaler(),
+#    SGDClassifier(random_state=SEED)),
+#    "SVC (scaled)" : make_pipeline(StandardScaler(), SVC()),
+#    "RandomForest" : RandomForestClassifier(random_state=SEED, n_jobs=-1),
+#    }
+#rows = []
+#for name, model in candidates.items():
+#    scores = cross_val_score(model, X_train, y_train, cv=cv, scoring="accuracy")
+#    print(f"{name}: accuracy {scores.mean():.3f} +- {scores.std():.3f}")
+#    rows.append({"model" : name, "mean_accuracy": scores.mean(), "std": scores.std()})
+#pd.DataFrame(rows).to_csv("model_comparison.csv", sep=";", decimal=",", index=False)
 
 search = RandomizedSearchCV(
         make_pipeline(StandardScaler(), SVC()),
@@ -60,16 +60,16 @@ svc_proba = make_pipeline(
 )
 svc_proba.fit(X_train, y_train)
 
-y_train_pred = cross_val_predict(clone(final_svc), X_train, y_train, cv=cv)
-report = classification_report(y_train, y_train_pred, target_names=le.classes_, digits=3, output_dict=True)
-pd.DataFrame(report).T.to_csv("report_train.csv")
-
-fig, ax = plt.subplots(figsize=(14, 14))
-ConfusionMatrixDisplay.from_predictions(y_train, y_train_pred, display_labels=le.classes_,
-                                    xticks_rotation="vertical", ax=ax)
-ax.set_title("Confusion matrix")
-plt.tight_layout()
-plt.show()
+#y_train_pred = cross_val_predict(clone(final_svc), X_train, y_train, cv=cv)
+#report = classification_report(y_train, y_train_pred, target_names=le.classes_, digits=3, output_dict=True)
+#pd.DataFrame(report).T.to_csv("report_train.csv")
+#
+#fig, ax = plt.subplots(figsize=(14, 14))
+#ConfusionMatrixDisplay.from_predictions(y_train, y_train_pred, display_labels=le.classes_,
+#                                    xticks_rotation="vertical", ax=ax)
+#ax.set_title("Confusion matrix")
+#plt.tight_layout()
+#plt.show()
 
 #proba = cross_val_predict(clone(svc_proba), X_train, y_train, cv=cv, method="predict_proba")
 #
@@ -89,7 +89,7 @@ if RUN_FINAL_TEST:
     if list(le_test.classes_) != list(le.classes_):
         raise ValueError("Test set has different letters than the training set: "
                          f"{set(le_test.classes_) ^ set(le.classes_)}")
-    y_test_pred = final_svc.predict(X_test)
+    y_test_pred = svc_proba.predict(X_test)
 
     proba_test = svc_proba.predict_proba(X_test)
     out = pd.DataFrame(proba_test, columns=le.classes_)
@@ -104,8 +104,8 @@ if RUN_FINAL_TEST:
         print(f"Test sample {i + 1} (true {le.classes_[y_test[i]]}):{top3_text}")
 
     print("=== SVC on the locked test set (same session check) ===")
-    report_test = classification_report(y_train, y_train_pred, target_names=le.classes_, digits=3, output_dict=True)
-    pd.DataFrame(report).T.to_csv("report_test.csv", sep=";", decimal=",")
+    report_test = classification_report(y_test, y_test_pred, target_names=le.classes_, digits=3, output_dict=True)
+    pd.DataFrame(report_test).T.to_csv("report_test.csv", sep=";", decimal=",")
     fig, ax = plt.subplots(figsize=(14, 14))
     ConfusionMatrixDisplay.from_predictions(y_test, y_test_pred, display_labels=le.classes_,
                                     cmap="Blues", xticks_rotation="vertical", ax=ax)
