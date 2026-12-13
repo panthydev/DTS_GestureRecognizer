@@ -29,3 +29,12 @@ def load_csv_data(path="src/ML/Entire_Trainingset.csv"):
     le = LabelEncoder().fit(df["Label"])
     y = le.transform(df["Label"])
     return X, y, le
+
+#Added in case we use data without labels or use a live camera feed (hopefully)
+def load_features(path):
+    df = pd.read_csv(path)
+    return np.hstack([
+        np.stack(df["Landmark"].map(landmark_vec)),
+        np.stack(df["PairwiseDistance"].map(pair_vec)),
+        np.stack(df["PairwiseAngle"].map(pair_vec)),
+    ])
