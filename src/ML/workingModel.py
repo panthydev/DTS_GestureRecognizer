@@ -102,7 +102,7 @@ if RUN_FINAL_TEST:
         top3_text = ", ".join(f"{le.classes_[j]}={proba_test[i, j]:.3f}" for j in top3)
         print(f"Test sample {i + 1} (true {le.classes_[y_test[i]]}):{top3_text}")
 
-    print("=== SVC on the locked test set (same session check) ===")
+    print("=== SVC on the test set ===")
     print(classification_report(y_test, y_test_pred, target_names=le.classes_, digits=3))
     report_test = classification_report(y_test, y_test_pred, target_names=le.classes_, digits=3, output_dict=True)
     pd.DataFrame(report_test).T.to_csv("report_test.csv", sep=";", decimal=",")
