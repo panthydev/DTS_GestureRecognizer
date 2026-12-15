@@ -7,7 +7,7 @@
 6. run the program with "Python ProgramSelector.py -h" for help with what launch options and how to run the program
 
 
-if you intend to run the image gesture evaluation or machine learning option. you need to go to https://www.kaggle.com/datasets/maltesludvigsen/med3-group1-dsl-dataset and acquire the datasets.
+if you intend to run the image gesture evaluation or machine learning option. you need to go to https://www.kaggle.com/datasets/maltesludvigsen/med3-group1-dsl-dataset and acquire the datasets. These should be unpacked somewhere on your pc, and their path name should not have any non standard characters or spaces in it.
 
 the program can be run with -LC for live comparison, -ML "insert path here" for creating a csv dataset from filepath with alphabet. -IGE "insert file path" for running image gesture evaluation on images at the file path.
 
