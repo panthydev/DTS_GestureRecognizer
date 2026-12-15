@@ -1,4 +1,4 @@
-<img width="453" height="454" alt="image" src="https://github.com/user-attachments/assets/0ec17d08-619b-4620-aac7-855436b367e2" />## Getting started:
+
 
 1.  Clone the repo to your IDE
 2.  Create the .Venv (the virtual environment) either with the GUI or with this command: python -m venv venv
