@@ -16,7 +16,7 @@ from sklearn.svm import SVC
 from testData import load_csv_data
 
 TRAIN_CSV = "src\\ML\\Entire_Trainingset.csv"
-TEST_CSV = "src\\ML\\ShuffledTestSet.csv"
+TEST_CSV = "src\\ML\\overfitTest2Shuffled.csv"
 RUN_FINAL_TEST = False #Set to true ONCE after choosing the model
 SEED = 42
 
