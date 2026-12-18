@@ -30,6 +30,13 @@ plt.tight_layout()
 plt.savefig("confusion_matrix_saved_model.png", dpi=200)
 plt.show()
 
+proba_test = model.predict_proba(X)
+out = pd.DataFrame(proba_test, columns=le.classes_)
+out.insert(0, "true", le.inverse_transform(y))
+out.insert(1, "predicted", le.classes_[proba_test.argmax(axis=1)])
+out.insert(2, "confidence", proba_test.max(axis=1))
+out.to_csv("probabilities_OverfitNewTest.csv", index=False)
+
 if "svc" in model.named_steps:
     svc = model.named_steps["svc"]
     print("Total support vectors", len(svc.support_))

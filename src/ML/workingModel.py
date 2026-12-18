@@ -17,7 +17,7 @@ from testData import load_csv_data
 
 TRAIN_CSV = "src\\ML\\Entire_Trainingset.csv"
 TEST_CSV = "src\\ML\\overfitTest2Shuffled.csv"
-RUN_FINAL_TEST = False #Set to true ONCE after choosing the model
+RUN_FINAL_TEST = True #Set to true ONCE after choosing the model
 SEED = 42
 
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
@@ -27,7 +27,7 @@ print("shape:", X_train.shape, "| classes:", len(le.classes_))
 print("missing values:", np.isnan(X_train).sum().sum())
 print(pd.Series(le.inverse_transform(y_train)).value_counts().sort_index())
 
-#As documentation for why we went with SVC
+#The three classifiers we compared
 candidates = {
     "SGD (scaled)": make_pipeline(StandardScaler(),
     SGDClassifier(random_state=SEED)),
@@ -90,6 +90,7 @@ if RUN_FINAL_TEST:
                          f"{set(le_test.classes_) ^ set(le.classes_)}")
     y_test_pred = svc_proba.predict(X_test)
 
+    #Saves probability scores to csv file
     proba_test = svc_proba.predict_proba(X_test)
     out = pd.DataFrame(proba_test, columns=le.classes_)
     out.insert(0, "true", le.inverse_transform(y_test))
@@ -103,6 +104,7 @@ if RUN_FINAL_TEST:
         print(f"Test sample {i + 1} (true {le.classes_[y_test[i]]}):{top3_text}")
 
     print("=== SVC on the test set ===")
+    #Print report to csv file
     print(classification_report(y_test, y_test_pred, target_names=le.classes_, digits=3))
     report_test = classification_report(y_test, y_test_pred, target_names=le.classes_, digits=3, output_dict=True)
     pd.DataFrame(report_test).T.to_csv("report_test.csv", sep=";", decimal=",")
@@ -113,6 +115,6 @@ if RUN_FINAL_TEST:
     plt.tight_layout()
     plt.show()
         
-    joblib.dump(svc_proba, "svc_final.pkl")
-    joblib.dump(le, "label_encoder.pkl")
+    joblib.dump(svc_proba, "svc_final.pkl") #Saves final model to be used in modelRun.py
+    joblib.dump(le, "label_encoder.pkl") #Saves the label encoder to be used in modelRun.py
     print("saved svc_final.pkl and label_encoder.pkl")
