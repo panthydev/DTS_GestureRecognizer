@@ -7,9 +7,9 @@
 6. run the program with "Python ProgramSelector.py -h" for help with what launch options and how to run the program
 
 
-if you intend to run the image gesture evaluation or machine learning option. you need to go to https://www.kaggle.com/datasets/maltesludvigsen/med3-group1-dsl-dataset and acquire the datasets. These should be unpacked somewhere on your pc, and their path name should not have any non standard characters or spaces in it.
+If you intend to run the image gesture evaluation or machine learning option. You need to go to https://www.kaggle.com/datasets/maltesludvigsen/med3-group1-dsl-dataset and acquire the datasets. These should be unpacked somewhere on your PC, and their path name should not have any non standard characters or spaces in it.
 
-the program can be run with -LC for live comparison, -ML "insert path here" for creating a csv dataset from filepath with alphabet. -IGE "insert file path" for running image gesture evaluation on images at the file path.
+The program can be run with -LC for live comparison, -ML "insert path here" for creating a CSV dataset from filepath with alphabet. -IGE "insert file path" for running image gesture evaluation on images at the file path.
 
 
 
@@ -17,5 +17,5 @@ the program can be run with -LC for live comparison, -ML "insert path here" for 
 For testing the machine learning system, you must follow step 1 to 4 and then switch to the machine learning branch and follow these steps:
 
 1.  For testing the machine learning with your own dataset, go to src/ML/modelRun.py
-2.  on line 10, you can change the path from the provided CSV dataset to your own CSV dataset.
-3.  now you can press go/play in your IDE to start the test.
+2.  On line 10, you can change the path from the provided CSV dataset to your own CSV dataset.
+3.  Now you can press go/play in your IDE to start the test.
