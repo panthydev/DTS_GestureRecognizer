@@ -11,3 +11,11 @@ if you intend to run the image gesture evaluation or machine learning option. yo
 
 the program can be run with -LC for live comparison, -ML "insert path here" for creating a csv dataset from filepath with alphabet. -IGE "insert file path" for running image gesture evaluation on images at the file path.
 
+
+
+
+For testing the machine learning system, you must follow step 1 to 4 and then switch to the machine learning branch and follow these steps:
+
+1.  For testing the machine learning with your own dataset, go to src/ML/modelRun.py
+2.  on line 10, you can change the path from the provided CSV dataset to your own CSV dataset.
+3.  now you can press go/play in your IDE to start the test.
